@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Web aspirasi ESSANGA</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background-color: #90EE90;
+      padding: 20px;
+    }
+
+    textarea {
+      width: 90%;
+      height: 100px;
+      padding: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: green;
+      color: black;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .hasil {
+      margin-top: 20px;
+      background: green;
+      padding: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Web aspirasi ESAANGA</h2>
+
+  <textarea id="aspirasi" placeholder="Tulis aspirasi mu"></textarea>
+  <br><br>
+  <button onclick="kirim()">Kirim</button>
+
+  <div class="hasil" id="hasil"></div>
+
+  <script>
+    function kirim() {
+      let isi = document.getElementById("aspirasi").value;
+      if (isi === "") {
+        alert("Isi dulu aspirasinya!");
+        return;
+      }
+
+      localStorage.setItem("aspirasi", isi);
+      document.getElementById("hasil").innerHTML = "<b>aspirasi tersimpan terimakasih:</b><br>" + isi;
+    }
+  </script>
+
+</body>
+</html>
